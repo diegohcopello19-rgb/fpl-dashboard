@@ -341,8 +341,9 @@
         throw new Error("Saved dashboard dataset is missing or does not match expected format.");
       store=json;
       render();
+      document.dispatchEvent(new CustomEvent("fpl:data",{detail:json}));
       const hash=window.location.hash.slice(1);
-      if(["overview","squad","transfer","players","chips","model"].includes(hash))nav(hash);
+      if(["overview","squad","planner","transfer","players","chips","model"].includes(hash))nav(hash);
     }catch(error){
       const warning=$("#load-error");
       warning.classList.remove("hidden");
