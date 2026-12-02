@@ -3,7 +3,7 @@
    Runs after the original dashboard dispatches fpl:data. No login or backend. */
 "use strict";
 (() => {
-  let data=null, saved={}, watch=new Set(), chosenWeek=null;
+  let data=null, saved={}, newsScenarios={}, watch=new Set(), chosenWeek=null;
   let allWeek=new Map(), byId=new Map(), clubNames=new Map();
   const $=selector=>document.querySelector(selector);
   const esc=v=>String(v===null||v===undefined?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
@@ -19,13 +19,19 @@
   function save(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(_){}}
   const lineupKey=()=>"fpl-xi-v2-"+data.profile.teamId;
   const watchKey=()=>"fpl-watch-v2-"+data.profile.teamId;
+  const newsKey=()=>"fpl-scenario-v1-"+data.profile.teamId;
   function weeks(){return data?.multiweek?.weeks||[];}
   function getWeek(id,gw){return allWeek.get(id+":"+gw)||null;}
   function weekSquad(gw){
     return (data.squad||[]).map(s=>{
       const p=byId.get(s.id)||{},w=getWeek(s.id,gw);
-      return {...s,club:p.club||"",week:w,xpts:n(w?.xpts),xmins:n(w?.xmins),
-        startAny:n(w?.startAny),playAny:n(w?.playAny),
+      const raw=n(newsScenarios[String(gw)]?.[String(s.id)]);
+      const scenario=raw===null?1:Math.max(0,Math.min(1,raw));
+      return {...s,club:p.club||"",week:w,scenario,
+        xpts:n(w?.xpts)===null?null:Math.round(n(w.xpts)*scenario*1000)/1000,
+        xmins:n(w?.xmins)===null?null:Math.round(n(w.xmins)*scenario*10)/10,
+        startAny:n(w?.startAny)===null?null:n(w.startAny)*scenario,
+        playAny:n(w?.playAny)===null?null:n(w.playAny)*scenario,
         fixtureCount:w?.fixtureCount??null};
     });
   }
@@ -87,7 +93,11 @@
     return '<tr><td><strong>'+esc(p.name)+'</strong><br><small>'+esc(p.club)+'</small></td>'+
       '<td>'+esc(POS[p.position]||"?")+'</td><td>'+fixtures+'</td>'+
       '<td><span class="score">'+pts(p.xpts)+'</span></td><td>'+mins(p.xmins)+'</td>'+
-      '<td>'+pct(p.playAny)+'</td><td>'+flag+'</td></tr>';
+      '<td>'+pct(p.playAny)+'</td><td>'+flag+'</td><td><select class="news-select"'+
+      ' data-late-scenario="'+p.id+'" aria-label="Availability scenario for '+esc(p.name)+'">'+
+      [[1,"Model"],[.75,"75% likely"],[.5,"50% likely"],[0,"Out"]].map(([x,label])=>'<option value="'+x+'"'+
+      (p.scenario===x?' selected':'')+'>'+label+'</option>').join("")+
+      '</select></td></tr>';
   }
   function renderSquad(){
     if(!data)return;
@@ -96,9 +106,9 @@
     chooser.innerHTML=(list.length?list:[data.profile.planningGameweek]).map(g=>
       '<option value="'+g+'"'+(g===chosenWeek?' selected':'')+'>GW'+g+'</option>').join("");
     $("#squad-table tbody").innerHTML=view.xi.slice().sort((a,b)=>a.position-b.position).map(layoutRow).join("")||
-      '<tr><td colspan="7">No valid starting XI loaded.</td></tr>';
+      '<tr><td colspan="8">No valid starting XI loaded.</td></tr>';
     $("#bench-table tbody").innerHTML=view.bench.slice().sort((a,b)=>(a.position===1?-1:b.position===1?1:a.position-b.position)).map(layoutRow).join("")||
-      '<tr><td colspan="7">No bench selection loaded.</td></tr>';
+      '<tr><td colspan="8">No bench selection loaded.</td></tr>';
     const asOptions=players=>players.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' ('+POS[p.position]+')</option>').join("");
     $("#swap-starter").innerHTML=asOptions(view.xi);
     $("#swap-bench").innerHTML=asOptions(view.bench);
@@ -112,11 +122,11 @@
     ].map(([name,val])=>'<div class="lineup-kpi"><small>'+esc(name)+' · xPts</small><strong>'+pts(val)+'</strong></div>').join("");
     $("#bench-warning").textContent=view.covered?
       "Projected bench points "+pts(view.benchPoints)+". Bench Boost could add this raw amount before normal autosubs; not a guaranteed chip gain. Six-week forecasts are heuristic.":
-      "GW"+chosenWeek+" does not have a full verified 15-player weekly forecast. You can edit the lineup, but totals are unavailable.";
+      "GW"+chosenWeek+" does not have a full projected 15-player weekly forecast. You can edit the lineup, but totals are unavailable.";
     $("#squad-source").textContent="LOCKED SOURCE GW"+(data.profile.publicSquadGameweek||"?");
     $("#squad-notice").className="notice";
-    $("#squad-notice").textContent="The player pool comes from publicly locked GW"+(data.profile.publicSquadGameweek||"?")+
-      " picks, not your unpublished squad. Each gameweek lineup edit is saved only on this device. Appearance probability is an estimate; lineup-news and autosub probabilities are not calibrated.";
+    $("#squad-notice").textContent="Publicly locked GW"+(data.profile.publicSquadGameweek||"?")+
+      " picks (not your live draft). You can model late team news with 75%, 50% or Out scenarios. They multiply the existing player forecast; they are NOT verified injury updates. All edits stay in this browser.";
   }
   function renderPitch(view){
     if(!view.covered)return;
@@ -348,6 +358,20 @@
   }
   function attach(){
     $("#squad-week").addEventListener("change",e=>{chosenWeek=Number(e.target.value);renderSquad();});
+    for(const tableId of ["#squad-table","#bench-table"]){
+      $(tableId).addEventListener("change",event=>{
+        const select=event.target.closest("[data-late-scenario]");
+        if(!select)return;
+        const id=Number(select.dataset.lateScenario);
+        const multiplier=Number(select.value);
+        const gw=String(chosenWeek);
+        if(!newsScenarios[gw])newsScenarios[gw]={};
+        if(multiplier===1)delete newsScenarios[gw][String(id)];
+        else newsScenarios[gw][String(id)]=multiplier;
+        save(newsKey(),newsScenarios);
+        renderAll();
+      });
+    }
     $("#squad-swap").addEventListener("click",()=>{
       const current=calc(chosenWeek);
       const a=Number($("#swap-starter").value),b=Number($("#swap-bench").value);
@@ -413,6 +437,7 @@
     allWeek=new Map((data.multiweek?.playerWeeks||[]).map(r=>[r.id+":"+r.gw,r]));
     saved=read(lineupKey(),{});
     watch=new Set(read(watchKey(),[]).map(Number));
+    newsScenarios=read(newsKey(),{});
     chosenWeek=weeks()[0]||data.profile.planningGameweek;
     if(weeks().length){
       $("#player-gw").innerHTML=weeks().map(g=>
