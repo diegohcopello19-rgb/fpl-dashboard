@@ -240,13 +240,28 @@
     }
     const hist=data.multiweek?.historical||{};
     const hw=hist.weeks||[];
-    $("#chip-backtest").innerHTML=hw.length?
+    const bestBy=(forecast,actual)=>{
+      if(!hw.length)return "";
+      const pick=hw.slice().sort((a,b)=>n(b[forecast])-n(a[forecast]))[0];
+      const oracle=hw.slice().sort((a,b)=>n(b[actual])-n(a[actual]))[0];
+      const regret=Math.max(0,n(oracle[actual])-n(pick[actual]));
+      return '<div class="mini-item"><b>Predicted best: GW'+pick.gw+
+        '</b><span>Realized '+pts(pick[actual])+' points · hindsight maximum '+pts(oracle[actual])+
+        ' in GW'+oracle.gw+' · hindsight gap '+pts(regret)+' points</span></div>';
+    };
+    const timingCards=hw.length?
+      '<div class="mini-summary">'+
+      '<div class="mini-item"><b>'+hw.length+' fully observed GWs</b>'+
+      '<span>Too small for reliable chip-timing conclusions</span></div>'+
+      bestBy("captainExtraExpected","captainExtraActualBeforeVice")+
+      bestBy("benchRawExpected","benchRawActual")+'</div>':"";
+    $("#chip-backtest").innerHTML=timingCards+(hw.length?
       '<div class="table-wrap"><table><thead><tr><th>Past GW</th><th>Captain forecast</th><th>Captain actual</th>'+
       '<th>Bench forecast</th><th>Bench actual</th></tr></thead><tbody>'+
       hw.map(w=>'<tr><td>GW'+w.gw+'</td><td>'+pts(w.captainExtraExpected)+'</td>'+
         '<td>'+pts(w.captainExtraActualBeforeVice)+'</td><td>'+pts(w.benchRawExpected)+'</td>'+
         '<td>'+pts(w.benchRawActual)+'</td></tr>').join("")+'</tbody></table></div>'+
-      '<p class="fineprint">Historical diagnostics use actual locked picks and pre-match held-out predictions, only where all 15 players have recorded results. No vice fallback or auto-sub comparison; six-week chip timing itself has NOT been backtested.</p>':
+      '<p class="fineprint">This is an observed-week timing diagnostic, NOT proof the model selects good future chip weeks: the holdout has only '+hw.length+' complete weeks. The comparison assumes you could select a chip week after seeing those forecasts. Captain values exclude vice fallback; bench values are raw points before auto-subs. Six-week chip timing itself has NOT been independently backtested.</p>'):
       '<div class="empty-box">No complete historical 15-player chip observations are available in the model holdout. No measured chip-performance claim is made.</div>';
   }
   function renderTransfers(){
