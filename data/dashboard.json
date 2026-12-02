@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T19:25:13.262174+00:00",
+  "generatedAt": "2026-12-02T19:46:23.512484+00:00",
   "snapshotGeneratedAt": "2026-12-02T19:25:12.790417+00:00",
   "profile": {
     "teamId": 3618866,
@@ -12333,6 +12333,370 @@
       "reliability": "low_no_league_history"
     }
   ],
+  "multiweek": {
+    "weeks": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "generatedAt": "2026-12-02T19:46:22.415725+00:00",
+    "method": "single_next_fixture_anchor_with_heuristic_strength_adjustments",
+    "validatedAcrossSixWeeks": false,
+    "fixturesOfficial": true,
+    "lineups": [
+      {
+        "gw": 14,
+        "coverage": "complete",
+        "carried": {
+          "xiPlayerIds": [
+            496,
+            504,
+            566,
+            356,
+            40,
+            124,
+            68,
+            368,
+            154,
+            79,
+            411
+          ],
+          "captainId": 411,
+          "xiXpts": 42.537,
+          "expectedTotalWithCaptain": 46.388
+        },
+        "optimized": {
+          "xiPlayerIds": [
+            566,
+            356,
+            40,
+            124,
+            68,
+            154,
+            79,
+            411,
+            109,
+            334,
+            249
+          ],
+          "captainId": 79,
+          "viceId": 249,
+          "benchIds": [
+            496,
+            504,
+            368,
+            8
+          ],
+          "xiXpts": 46.2,
+          "expectedTotalWithCaptain": 51.18,
+          "benchXpts": 11.144,
+          "tripleCaptainExtraXpts": 4.988,
+          "benchBoostExtraXptsBeforeAutosubs": 11.144,
+          "fullSquadXpts": 57.34
+        },
+        "expectedPlayersAppearing": 12.77
+      },
+      {
+        "gw": 15,
+        "coverage": "complete",
+        "carried": {
+          "xiPlayerIds": [
+            496,
+            504,
+            566,
+            356,
+            40,
+            124,
+            68,
+            368,
+            154,
+            79,
+            411
+          ],
+          "captainId": 411,
+          "xiXpts": 41.286,
+          "expectedTotalWithCaptain": 45.394
+        },
+        "optimized": {
+          "xiPlayerIds": [
+            566,
+            356,
+            40,
+            124,
+            68,
+            154,
+            79,
+            411,
+            109,
+            334,
+            249
+          ],
+          "captainId": 124,
+          "viceId": 79,
+          "benchIds": [
+            496,
+            504,
+            368,
+            8
+          ],
+          "xiXpts": 44.13,
+          "expectedTotalWithCaptain": 49.18,
+          "benchXpts": 11.437,
+          "tripleCaptainExtraXpts": 5.058,
+          "benchBoostExtraXptsBeforeAutosubs": 11.437,
+          "fullSquadXpts": 55.563
+        },
+        "expectedPlayersAppearing": 12.77
+      },
+      {
+        "gw": 16,
+        "coverage": "complete",
+        "carried": {
+          "xiPlayerIds": [
+            496,
+            504,
+            566,
+            356,
+            40,
+            124,
+            68,
+            368,
+            154,
+            79,
+            411
+          ],
+          "captainId": 411,
+          "xiXpts": 42.976,
+          "expectedTotalWithCaptain": 47.064
+        },
+        "optimized": {
+          "xiPlayerIds": [
+            566,
+            356,
+            40,
+            124,
+            68,
+            154,
+            79,
+            411,
+            109,
+            334,
+            249
+          ],
+          "captainId": 124,
+          "viceId": 79,
+          "benchIds": [
+            496,
+            504,
+            368,
+            8
+          ],
+          "xiXpts": 46.47,
+          "expectedTotalWithCaptain": 51.59,
+          "benchXpts": 11.533,
+          "tripleCaptainExtraXpts": 5.119,
+          "benchBoostExtraXptsBeforeAutosubs": 11.533,
+          "fullSquadXpts": 57.999
+        },
+        "expectedPlayersAppearing": 12.77
+      },
+      {
+        "gw": 17,
+        "coverage": "complete",
+        "carried": {
+          "xiPlayerIds": [
+            496,
+            504,
+            566,
+            356,
+            40,
+            124,
+            68,
+            368,
+            154,
+            79,
+            411
+          ],
+          "captainId": 411,
+          "xiXpts": 39.584,
+          "expectedTotalWithCaptain": 43.411
+        },
+        "optimized": {
+          "xiPlayerIds": [
+            566,
+            356,
+            40,
+            124,
+            68,
+            154,
+            79,
+            411,
+            109,
+            334,
+            249
+          ],
+          "captainId": 249,
+          "viceId": 124,
+          "benchIds": [
+            496,
+            504,
+            368,
+            8
+          ],
+          "xiXpts": 42.58,
+          "expectedTotalWithCaptain": 47.22,
+          "benchXpts": 11.498,
+          "tripleCaptainExtraXpts": 4.644,
+          "benchBoostExtraXptsBeforeAutosubs": 11.498,
+          "fullSquadXpts": 54.076
+        },
+        "expectedPlayersAppearing": 12.77
+      },
+      {
+        "gw": 18,
+        "coverage": "complete",
+        "carried": {
+          "xiPlayerIds": [
+            496,
+            504,
+            566,
+            356,
+            40,
+            124,
+            68,
+            368,
+            154,
+            79,
+            411
+          ],
+          "captainId": 411,
+          "xiXpts": 40.667,
+          "expectedTotalWithCaptain": 44.508
+        },
+        "optimized": {
+          "xiPlayerIds": [
+            566,
+            356,
+            40,
+            124,
+            68,
+            154,
+            79,
+            411,
+            109,
+            334,
+            249
+          ],
+          "captainId": 79,
+          "viceId": 249,
+          "benchIds": [
+            496,
+            504,
+            368,
+            8
+          ],
+          "xiXpts": 43.21,
+          "expectedTotalWithCaptain": 47.8,
+          "benchXpts": 11.686,
+          "tripleCaptainExtraXpts": 4.586,
+          "benchBoostExtraXptsBeforeAutosubs": 11.686,
+          "fullSquadXpts": 54.897
+        },
+        "expectedPlayersAppearing": 12.77
+      },
+      {
+        "gw": 19,
+        "coverage": "complete",
+        "carried": {
+          "xiPlayerIds": [
+            496,
+            504,
+            566,
+            356,
+            40,
+            124,
+            68,
+            368,
+            154,
+            79,
+            411
+          ],
+          "captainId": 411,
+          "xiXpts": 42.541,
+          "expectedTotalWithCaptain": 46.365
+        },
+        "optimized": {
+          "xiPlayerIds": [
+            566,
+            356,
+            40,
+            124,
+            68,
+            154,
+            79,
+            411,
+            109,
+            334,
+            249
+          ],
+          "captainId": 124,
+          "viceId": 79,
+          "benchIds": [
+            496,
+            504,
+            368,
+            8
+          ],
+          "xiXpts": 45.05,
+          "expectedTotalWithCaptain": 50.16,
+          "benchXpts": 12.33,
+          "tripleCaptainExtraXpts": 5.109,
+          "benchBoostExtraXptsBeforeAutosubs": 12.33,
+          "fullSquadXpts": 57.383
+        },
+        "expectedPlayersAppearing": 12.77
+      }
+    ],
+    "historical": {
+      "completeWeeks": 2,
+      "weeks": [
+        {
+          "gw": 11,
+          "captainExtraExpected": 3.32,
+          "captainExtraActualBeforeVice": 2.0,
+          "benchRawExpected": 11.92,
+          "benchRawActual": 11.0
+        },
+        {
+          "gw": 12,
+          "captainExtraExpected": 3.77,
+          "captainExtraActualBeforeVice": 10.0,
+          "benchRawExpected": 14.9,
+          "benchRawActual": 5.0
+        }
+      ],
+      "sufficientForTimingClaims": false,
+      "limitations": [
+        "A brief late-season holdout, not multi-season chip timing validation.",
+        "Uses actual publicly locked picks, with model predictions from a later out-of-sample holdout.",
+        "Excludes weeks where any of 15 players lack a measured outcome/prediction.",
+        "Captain score is raw extra captain points; no vice fallback when captain did not play.",
+        "Bench points are raw bench scores, not marginal gain versus ordinary automatic substitutes.",
+        "No simulated 6-week lookahead predictions existed pre-deadline historically, so this does not establish a reliable optimal chip week."
+      ]
+    },
+    "limitations": [
+      "Single-next-fixture independently validated model is frozen as the player anchor; weekly opponent and home scaling are heuristic, NOT backtested.",
+      "Player fitness, tactical roles, future transfers, and ongoing form can change; weeks further out are particularly uncertain.",
+      "Original lineup is from the last publicly locked gameweek and may differ from your live current squad.",
+      "GW blanks produce zero fixtures and zero points; confirmed double fixtures sum both forecast matches.",
+      "Appearance probability uses an approximate independent-per-fixture formula, NOT calibrated historical matchday/auto-sub simulation.",
+      "Chip examples report hypothetical marginal points assuming no ordinary automatic substitutes and no extra transfer hits."
+    ]
+  },
   "model": {
     "xptsMethod": "gradient_boosted",
     "xptsRmse": 2.632,
