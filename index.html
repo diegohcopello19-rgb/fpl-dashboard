@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07131c">
+  <meta name="theme-color" content="#f4f9fb">
   <meta name="description" content="FPL Command Center — independent player forecasts, rotation and squad intelligence.">
   <title>FPL Command Center</title>
   <link rel="stylesheet" href="./styles.css">
@@ -17,13 +17,14 @@
       <nav class="nav" aria-label="Dashboard navigation">
         <button class="nav-item selected" data-view="overview"><span class="nav-icon">◈</span> Overview <span class="nav-key">01</span></button>
         <button class="nav-item" data-view="squad"><span class="nav-icon">▦</span> My squad <span class="nav-key">02</span></button>
-        <button class="nav-item" data-view="transfer"><span class="nav-icon">⇄</span> Transfer lab <span class="nav-key">03</span></button>
-        <button class="nav-item" data-view="players"><span class="nav-icon">◎</span> Player explorer <span class="nav-key">04</span></button>
-        <button class="nav-item" data-view="chips"><span class="nav-icon">◆</span> Chip strategy <span class="nav-key">05</span></button>
-        <button class="nav-item" data-view="model"><span class="nav-icon">▥</span> Model lab <span class="nav-key">06</span></button>
+        <button class="nav-item" data-view="planner"><span class="nav-icon">▤</span> Six-week planner <span class="nav-key">03</span></button>
+        <button class="nav-item" data-view="transfer"><span class="nav-icon">⇄</span> Transfer lab <span class="nav-key">04</span></button>
+        <button class="nav-item" data-view="players"><span class="nav-icon">◎</span> Player explorer <span class="nav-key">05</span></button>
+        <button class="nav-item" data-view="chips"><span class="nav-icon">◆</span> Chip strategy <span class="nav-key">06</span></button>
+        <button class="nav-item" data-view="model"><span class="nav-icon">▥</span> Model lab <span class="nav-key">07</span></button>
       </nav>
       <div class="sidebar-spacer"></div>
-      <div class="side-status"><div class="led"></div><div><b>RESEARCH MODEL</b><small>Single-fixture predictions</small></div></div>
+      <div class="side-status"><div class="led"></div><div><b>RESEARCH MODEL</b><small>Next-fixture + six-GW scenarios</small></div></div>
       <div class="side-profile"><span class="profile-icon">FC</span><div><b>Team <span id="side-team">3618866</span></b><small>Locked FPL snapshot</small></div></div>
     </aside>
     <div class="main-shell">
@@ -44,6 +45,10 @@
           </div>
           <section class="stat-grid" id="overview-stats" aria-label="Squad statistics"></section>
           <div id="planning-banner" class="notice"></div>
+          <section class="panel forecast-preview">
+            <div class="panel-heading"><div><div class="section-overline">GAMEWEEK HORIZON</div><h2>Six-week lineup projections</h2></div><button class="text-button" data-jump="planner">Open planner ↗</button></div>
+            <div id="overview-week-strip" class="week-strip"><div class="empty-box">Loading upcoming fixtures…</div></div>
+          </section>
           <div class="two-col">
             <section class="panel pitch-panel">
               <div class="panel-heading"><div><div class="section-overline">YOUR SIDE</div><h2 id="pitch-heading">Projected starting XI</h2></div><span class="label label-outline" id="pitch-gw">—</span></div>
@@ -61,7 +66,44 @@
           <div class="page-header"><div class="section-overline">SQUAD INTELLIGENCE</div><h1>My squad<span class="accent">.</span></h1><p>All 15 publicly locked picks, with forecast coverage checked against the gameweek.</p></div>
           <section class="stat-grid" id="squad-stats"></section>
           <div class="notice" id="squad-notice"></div>
-          <section class="panel"><div class="panel-heading"><div><div class="section-overline">ROSTER</div><h2>Player-level projections</h2></div><span class="label label-outline" id="squad-source">PUBLIC SNAPSHOT</span></div><div class="table-wrap"><table id="squad-table"><thead><tr><th>Player</th><th>Position</th><th>Price</th><th>Opponent</th><th>xPts</th><th>xMins</th><th>Start</th><th>Availability</th></tr></thead><tbody></tbody></table></div></section>
+          <section class="panel">
+            <div class="panel-heading"><div><div class="section-overline">YOUR XI, YOUR RULES</div><h2>Gameweek lineup builder</h2></div><span class="label label-outline" id="squad-source">PUBLIC SNAPSHOT</span></div>
+            <div class="lineup-controls">
+              <label class="field">View gameweek <select id="squad-week"><option value="">Loading weeks…</option></select></label>
+              <button class="secondary-button" id="squad-use-locked">Use last locked XI</button>
+              <button class="secondary-button" id="squad-use-optimized">Use model XI</button>
+              <button class="secondary-button" id="squad-reset">Reset this week</button>
+            </div>
+            <div id="squad-totals" class="lineup-totals"></div>
+            <div class="swap-controls">
+              <label class="field">Move to bench <select id="swap-starter"></select></label>
+              <label class="field">Bring into XI <select id="swap-bench"></select></label>
+              <button id="squad-swap" class="primary-button">Swap players ↔</button>
+              <label class="field">Captain <select id="squad-captain"></select></label>
+            </div>
+            <p class="fineprint">Selections are saved locally in this browser for each gameweek, not submitted to FPL. Swaps must keep a legal formation. A blank gameweek has no player fixtures.</p>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><div class="section-overline">STARTING XI</div><h2>11 starters · model points by week</h2></div><span class="label label-outline">CAPTAIN INCLUDED IN TOTAL</span></div>
+            <div class="table-wrap"><table id="squad-table"><thead><tr><th>Player</th><th>Position</th><th>Fixtures</th><th>xPts</th><th>xMins</th><th>P(appear)</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+          </section>
+          <section class="panel bench-panel">
+            <div class="panel-heading"><div><div class="section-overline">SUBSTITUTES</div><h2>Bench · separate from your XI</h2></div><span class="label label-outline">BENCH BOOST SCENARIO</span></div>
+            <div class="table-wrap"><table id="bench-table"><thead><tr><th>Player</th><th>Position</th><th>Fixtures</th><th>xPts</th><th>xMins</th><th>P(appear)</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+            <div class="fineprint" id="bench-warning">Projected bench scores are illustrative and do not account for ordinary automatic substitutes.</div>
+          </section>
+        </div>
+        <div class="page" id="view-planner">
+          <div class="page-header"><div class="section-overline">EVERY FIXTURE. EVERY GAMEWEEK.</div><h1>Six-week planner<span class="accent">.</span></h1><p>Expected FPL points for your chosen lineups in each gameweek. Compare your selections to an optimized XI and the bench, with blanks and doubles included.</p></div>
+          <div class="notice warn" id="planner-caveat">The six-week model reuses next-fixture xPts as a base. Opponent and home adjustments are heuristic, not a validated six-week model.</div>
+          <section class="stat-grid" id="planner-stats"></section>
+          <section class="panel">
+            <div class="panel-heading"><div><div class="section-overline">NEXT SIX GAMEWEEKS</div><h2>My lineup: expected points</h2></div><span class="label label-outline">WITH CAPTAIN ×2</span></div>
+            <div id="planner-chart" class="forecast-bars"></div>
+            <div class="table-wrap"><table id="planner-table"><thead><tr><th>GW</th><th>My XI + captain</th><th>Model XI + captain</th><th>15-player squad</th><th>My bench</th><th>Fixtures</th><th>Chip comparisons</th></tr></thead><tbody></tbody></table></div>
+            <div class="fineprint">Values are expected points, not guarantees. The 15-player column excludes captain bonus. No transfer, automatic substitutions, or future lineup news is assumed. Chip gains are gross, before ordinary auto-subs.</div>
+          </section>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">MATCH LOAD</div><h2>Fixture availability</h2></div></div><div id="planner-fixtures" class="mini-summary"></div></section>
         </div>
         <div class="page" id="view-transfer">
           <div class="page-header"><div class="section-overline">THE DECISION ENGINE</div><h1>Transfer lab<span class="accent">.</span></h1><p>Run a one-transfer simulation without making any changes to your real FPL account.</p></div>
@@ -87,16 +129,23 @@
               <label class="field">Gameweek <select id="player-gw"><option value="">All modeled fixtures</option></select></label>
               <label class="field">Sort by <select id="player-sort"><option value="xpts">Highest xPts</option><option value="xmins">Most expected minutes</option><option value="start">Highest start likelihood</option><option value="value">Points per £m</option></select></label>
             </div>
-            <div class="table-wrap"><table id="player-table"><thead><tr><th>Player</th><th>Position</th><th>Match</th><th>GW</th><th>Price</th><th>xPts</th><th>xMins</th><th>Start</th><th>Ownership</th></tr></thead><tbody></tbody></table></div>
+            <div class="fineprint">Use ☆ to save players to your watchlist in this browser, including across page reloads.</div>
+            <div class="table-wrap"><table id="player-table"><thead><tr><th>Save</th><th>Player</th><th>Position</th><th>Match</th><th>GW</th><th>Price</th><th>xPts</th><th>xMins</th><th>Start</th><th>Ownership</th></tr></thead><tbody></tbody></table></div>
             <div class="fineprint" id="player-table-note"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><div class="section-overline">PERSONAL SHORTLIST</div><h2>My watchlist <span id="watchlist-count" class="count-pill">0</span></h2></div><button id="watchlist-clear" class="secondary-button">Clear all</button></div>
+            <div id="saved-watchlist"></div>
           </section>
         </div>
         <div class="page" id="view-chips">
           <div class="page-header"><div class="section-overline">SEASON STRATEGY</div><h1>Chip strategy<span class="accent">.</span></h1><p>Track the chips you have left and what the engine must prove before recommending a week to use them.</p></div>
           <div id="chip-cards" class="chip-grid"></div>
           <section class="panel"><div class="panel-heading"><div><div class="section-overline">NEXT DEVELOPMENT</div><h2>Chip optimizer roadmap</h2></div></div>
-            <div class="roadmap"><div><span>01</span><b>Six-week forecasting</b><p>Project every team fixture and model doubles and blanks.</p></div><div><span>02</span><b>Full-squad probabilities</b><p>Forecast all 15 players' contributions and late lineup changes.</p></div><div><span>03</span><b>Historical chip backtest</b><p>Measure the extra points from chip timing before suggesting a week.</p></div></div>
+            <div class="roadmap"><div><span>01 · BUILT</span><b>Six-week forecasting</b><p>Project official fixtures, including blanks and doubles, with an explicitly heuristic points estimate.</p></div><div><span>02 · ESTIMATE</span><b>Full-squad probabilities</b><p>Display appearance estimates for all 15; future lineup announcements and autosubs are not yet modeled.</p></div><div><span>03 · LIMITED SAMPLE</span><b>Historical chip backtest</b><p>Compare archived locked picks, held-out predicted points, and actual points where complete. Not validated chip timing.</p></div></div>
           </section>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">CHIP SCENARIOS</div><h2>Comparison by upcoming gameweek</h2></div><span class="label label-outline">EXPERIMENTAL · NOT AN AUTOMATIC RECOMMENDATION</span></div><div id="chip-weekly"></div></section>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">HISTORICAL CHECK</div><h2>Predicted versus actual chip opportunities</h2></div></div><div id="chip-backtest"></div></section>
         </div>
         <div class="page" id="view-model">
           <div class="page-header"><div class="section-overline">MODEL TRANSPARENCY</div><h1>Model lab<span class="accent">.</span></h1><p>How good are the forecasts—and which parts of the dataset still need work?</p></div>
