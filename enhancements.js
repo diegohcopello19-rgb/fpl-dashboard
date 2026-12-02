@@ -261,8 +261,8 @@
       hw.map(w=>'<tr><td>GW'+w.gw+'</td><td>'+pts(w.captainExtraExpected)+'</td>'+
         '<td>'+pts(w.captainExtraActualBeforeVice)+'</td><td>'+pts(w.benchRawExpected)+'</td>'+
         '<td>'+pts(w.benchRawActual)+'</td></tr>').join("")+'</tbody></table></div>'+
-      '<p class="fineprint">This is an observed-week timing diagnostic, NOT proof the model selects good future chip weeks: the holdout has only '+hw.length+' complete weeks. The comparison assumes you could select a chip week after seeing those forecasts. Captain values exclude vice fallback; bench values are raw points before auto-subs. Six-week chip timing itself has NOT been independently backtested.</p>'):
-      '<div class="empty-box">No complete historical 15-player chip observations are available in the model holdout. No measured chip-performance claim is made.</div>';
+      '<p class="fineprint">This is an observed-week timing diagnostic, NOT proof the model selects good future chip weeks: the holdout has only '+hw.length+' complete weeks. The comparison assumes you could select a chip week after seeing those forecasts. Captain values exclude vice fallback; bench values are raw points before auto-subs. Six-week chip timing itself has NOT been independently backtested.</p>':
+      '<div class="empty-box">No complete historical 15-player chip observations are available in the model holdout. No measured chip-performance claim is made.</div>');
   }
   function renderTransfers(){
     const gw=data.profile.planningGameweek;
