@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07131c">
+  <meta name="description" content="FPL Command Center — independent player forecasts, rotation and squad intelligence.">
+  <title>FPL Command Center</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">F<span>·</span></div><div><strong>FPL COMMAND</strong><small>CENTER / PERSONAL EDITION</small></div></div>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="nav" aria-label="Dashboard navigation">
+        <button class="nav-item selected" data-view="overview"><span class="nav-icon">◈</span> Overview <span class="nav-key">01</span></button>
+        <button class="nav-item" data-view="squad"><span class="nav-icon">▦</span> My squad <span class="nav-key">02</span></button>
+        <button class="nav-item" data-view="transfer"><span class="nav-icon">⇄</span> Transfer lab <span class="nav-key">03</span></button>
+        <button class="nav-item" data-view="players"><span class="nav-icon">◎</span> Player explorer <span class="nav-key">04</span></button>
+        <button class="nav-item" data-view="chips"><span class="nav-icon">◆</span> Chip strategy <span class="nav-key">05</span></button>
+        <button class="nav-item" data-view="model"><span class="nav-icon">▥</span> Model lab <span class="nav-key">06</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="side-status"><div class="led"></div><div><b>RESEARCH MODEL</b><small>Single-fixture predictions</small></div></div>
+      <div class="side-profile"><span class="profile-icon">FC</span><div><b>Team <span id="side-team">3618866</span></b><small>Locked FPL snapshot</small></div></div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-button menu-button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumb">FANTASY PREMIER LEAGUE <span>/</span> <b id="page-breadcrumb">OVERVIEW</b></div>
+        <div class="header-right"><span class="source-tag">SOURCE: GITHUB SNAPSHOT</span><span class="time-tag" id="header-time">Loading data…</span><button class="icon-button" id="reload" title="Reload saved snapshot" aria-label="Reload data">↻</button></div>
+      </header>
+      <main class="main-content">
+        <div id="load-error" class="notice notice-error hidden" role="alert"></div>
+        <div class="page active" id="view-overview">
+          <div class="hero">
+            <div class="eyebrow">THE INTELLIGENCE HUB <span class="eyebrow-dot"></span> 2026/27 SEASON</div>
+            <h1>Play the numbers.<br><em>Own the decisions.</em></h1>
+            <p>Independent expected-points predictions, rotation intelligence and a clearer view of your next FPL move.</p>
+            <div class="hero-foot"><span id="hero-week">GW14 PLANNING</span><span>✦</span><span>POWERED BY YOUR PREDICTION ENGINE</span></div>
+            <div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div><div class="hero-glyph">14</div></div>
+          </div>
+          <section class="stat-grid" id="overview-stats" aria-label="Squad statistics"></section>
+          <div id="planning-banner" class="notice"></div>
+          <div class="two-col">
+            <section class="panel pitch-panel">
+              <div class="panel-heading"><div><div class="section-overline">YOUR SIDE</div><h2 id="pitch-heading">Projected starting XI</h2></div><span class="label label-outline" id="pitch-gw">—</span></div>
+              <div id="pitch-container" class="pitch"><div class="pitch-loading">Loading starting XI...</div></div>
+              <div class="pitch-legend"><span><i class="dot green"></i> Model points</span><span><i class="dot yellow"></i> Availability concern</span><span id="pitch-caption">Snapshot-based estimates</span></div>
+            </section>
+            <div class="stack">
+              <section class="panel"><div class="panel-heading"><div><div class="section-overline">DECISION DESK</div><h2>Captaincy picks</h2></div><span class="small-icon">♛</span></div><div id="captain-cards"></div></section>
+              <section class="panel"><div class="panel-heading"><div><div class="section-overline">YOUR BENCH</div><h2>Rotation reserve</h2></div></div><div id="bench-list"></div></section>
+            </div>
+          </div>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">WATCHLIST</div><h2>Players to monitor</h2></div><button class="text-button" data-jump="squad">Full squad ↗</button></div><div id="watchlist" class="watch-grid"></div></section>
+        </div>
+        <div class="page" id="view-squad">
+          <div class="page-header"><div class="section-overline">SQUAD INTELLIGENCE</div><h1>My squad<span class="accent">.</span></h1><p>All 15 publicly locked picks, with forecast coverage checked against the gameweek.</p></div>
+          <section class="stat-grid" id="squad-stats"></section>
+          <div class="notice" id="squad-notice"></div>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">ROSTER</div><h2>Player-level projections</h2></div><span class="label label-outline" id="squad-source">PUBLIC SNAPSHOT</span></div><div class="table-wrap"><table id="squad-table"><thead><tr><th>Player</th><th>Position</th><th>Price</th><th>Opponent</th><th>xPts</th><th>xMins</th><th>Start</th><th>Availability</th></tr></thead><tbody></tbody></table></div></section>
+        </div>
+        <div class="page" id="view-transfer">
+          <div class="page-header"><div class="section-overline">THE DECISION ENGINE</div><h1>Transfer lab<span class="accent">.</span></h1><p>Run a one-transfer simulation without making any changes to your real FPL account.</p></div>
+          <div class="stat-grid" id="transfer-stats"></div>
+          <div class="notice" id="transfer-notice"></div>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">WHAT-IF ENGINE</div><h2>Build a one-player swap</h2></div><span class="label label-outline">NO LIVE TRANSFER</span></div>
+            <div class="form-grid">
+              <label class="field">Player to transfer out <select id="transfer-out"><option value="">Choose a player</option></select></label>
+              <label class="field">Current bank (£m) <input type="number" id="transfer-bank" min="0" max="50" step=".1" placeholder="Confirm in FPL"></label>
+              <label class="field">Actual selling value (£m) <input type="number" id="transfer-sell" min="0" max="50" step=".1" placeholder="Confirm selling price"></label>
+              <div class="form-submit"><button id="compare-transfer" class="primary-button">Compare eligible swaps ↗</button></div>
+            </div>
+            <div class="fineprint">Actual selling value may differ from the market price. This simulator checks role, team limits, affordability and one-GW modeled XI changes. No hits, autosubs or future weeks included.</div>
+          </section>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">RESULTS</div><h2>Transfer candidates</h2></div></div><div id="transfer-results" class="empty-box">Complete the inputs to compare your options.</div></section>
+        </div>
+        <div class="page" id="view-players">
+          <div class="page-header"><div class="section-overline">SCOUTING NETWORK</div><h1>Player explorer<span class="accent">.</span></h1><p>Compare player forecasts from our independent model. Each value is for one modeled fixture.</p></div>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">PLAYER DATABASE</div><h2>Scout the league</h2></div><span class="label label-outline" id="player-count">— PLAYERS</span></div>
+            <div class="filter-grid">
+              <label class="field">Search <input type="search" id="player-search" placeholder="Player, club or opponent"></label>
+              <label class="field">Position <select id="player-position"><option value="">All positions</option><option value="1">Goalkeepers</option><option value="2">Defenders</option><option value="3">Midfielders</option><option value="4">Forwards</option></select></label>
+              <label class="field">Gameweek <select id="player-gw"><option value="">All modeled fixtures</option></select></label>
+              <label class="field">Sort by <select id="player-sort"><option value="xpts">Highest xPts</option><option value="xmins">Most expected minutes</option><option value="start">Highest start likelihood</option><option value="value">Points per £m</option></select></label>
+            </div>
+            <div class="table-wrap"><table id="player-table"><thead><tr><th>Player</th><th>Position</th><th>Match</th><th>GW</th><th>Price</th><th>xPts</th><th>xMins</th><th>Start</th><th>Ownership</th></tr></thead><tbody></tbody></table></div>
+            <div class="fineprint" id="player-table-note"></div>
+          </section>
+        </div>
+        <div class="page" id="view-chips">
+          <div class="page-header"><div class="section-overline">SEASON STRATEGY</div><h1>Chip strategy<span class="accent">.</span></h1><p>Track the chips you have left and what the engine must prove before recommending a week to use them.</p></div>
+          <div id="chip-cards" class="chip-grid"></div>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">NEXT DEVELOPMENT</div><h2>Chip optimizer roadmap</h2></div></div>
+            <div class="roadmap"><div><span>01</span><b>Six-week forecasting</b><p>Project every team fixture and model doubles and blanks.</p></div><div><span>02</span><b>Full-squad probabilities</b><p>Forecast all 15 players' contributions and late lineup changes.</p></div><div><span>03</span><b>Historical chip backtest</b><p>Measure the extra points from chip timing before suggesting a week.</p></div></div>
+          </section>
+        </div>
+        <div class="page" id="view-model">
+          <div class="page-header"><div class="section-overline">MODEL TRANSPARENCY</div><h1>Model lab<span class="accent">.</span></h1><p>How good are the forecasts—and which parts of the dataset still need work?</p></div>
+          <div class="stat-grid" id="model-stats"></div>
+          <div class="two-col model-two-col">
+            <section class="panel"><div class="panel-heading"><div><div class="section-overline">HISTORICAL BENCHMARK</div><h2>Expected-points RMSE</h2></div></div><div id="model-bars"></div><p class="fineprint">Lower is better. One-season time-split holdout, not a guarantee of future accuracy.</p></section>
+            <section class="panel"><div class="panel-heading"><div><div class="section-overline">DATA QUALITY</div><h2>Known limitations</h2></div></div><div id="quality-warnings"></div></section>
+          </div>
+          <section class="panel"><div class="panel-heading"><div><div class="section-overline">DATA PROVENANCE</div><h2>What this website can and can't do</h2></div></div><div class="model-foot-grid"><div><b>✓ Public match data only</b><p>No FPL password, cookies, draft transfers or raw SQLite database shipped with this site.</p></div><div><b>✓ Static hosting</b><p>This site is plain HTML/CSS/JavaScript served from GitHub Pages. No custom server.</p></div><div><b>! Projections are provisional</b><p>Cup minutes are reconstructed estimates; the live minutes and injury overlays haven't been fully backtested together.</p></div></div></section>
+        </div>
+        <footer>FPL COMMAND CENTER <span>·</span> INDEPENDENT RESEARCH <span>·</span> NOT AFFILIATED WITH THE PREMIER LEAGUE <span>·</span> <span id="footer-generated">Snapshot loading</span></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
