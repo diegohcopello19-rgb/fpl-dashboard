@@ -339,6 +339,16 @@
       const json=await response.json();
       if(!json||json.schemaVersion!==1||!Array.isArray(json.squad)||!Array.isArray(json.players)||!json.profile)
         throw new Error("Saved dashboard dataset is missing or does not match expected format.");
+      // Six-gameweek projections are in an optional second same-origin file.
+      // If absent or incomplete, show a clear unavailable state, never fake xPts.
+      try {
+        const weeklyResponse=await fetch("./data/multiweek.json",{cache:"no-store"});
+        if(weeklyResponse.ok) {
+          const weekly=await weeklyResponse.json();
+          if(Array.isArray(weekly?.weeks)&&Array.isArray(weekly?.playerWeeks))
+            json.multiweek=weekly;
+        }
+      } catch (_) { /* A missing forecast must not break the public squad view. */ }
       store=json;
       render();
       document.dispatchEvent(new CustomEvent("fpl:data",{detail:json}));
