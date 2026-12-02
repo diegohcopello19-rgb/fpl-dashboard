@@ -1,0 +1,36 @@
+name: Verify FPL dashboard interactions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'app.js'
+      - 'enhancements.js'
+      - 'data/**'
+      - 'scripts/smoke.cjs'
+      - '.github/workflows/verify-dashboard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check enhancements.js
+          node --check scripts/smoke.cjs
+      - name: Install isolated DOM test helper
+        run: npm install --no-save --ignore-scripts jsdom@26
+      - name: Test dashboard interactions and legibility
+        run: node scripts/smoke.cjs
