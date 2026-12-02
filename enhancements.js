@@ -95,7 +95,7 @@
       '<td><span class="score">'+pts(p.xpts)+'</span></td><td>'+mins(p.xmins)+'</td>'+
       '<td>'+pct(p.playAny)+'</td><td>'+flag+'</td><td><select class="news-select"'+
       ' data-late-scenario="'+p.id+'" aria-label="Availability scenario for '+esc(p.name)+'">'+
-      [[1,"Model"],[.75,"75% likely"],[.5,"50% likely"],[0,"Out"]].map(([x,label])=>'<option value="'+x+'"'+
+      [[1,"Model"],[.75,"75% of model"],[.5,"50% of model"],[0,"Out"]].map(([x,label])=>'<option value="'+x+'"'+
       (p.scenario===x?' selected':'')+'>'+label+'</option>').join("")+
       '</select></td></tr>';
   }
@@ -126,7 +126,7 @@
     $("#squad-source").textContent="LOCKED SOURCE GW"+(data.profile.publicSquadGameweek||"?");
     $("#squad-notice").className="notice";
     $("#squad-notice").textContent="Publicly locked GW"+(data.profile.publicSquadGameweek||"?")+
-      " picks (not your live draft). You can model late team news with 75%, 50% or Out scenarios. They multiply the existing player forecast; they are NOT verified injury updates. All edits stay in this browser.";
+      " picks (not your live draft). You can model late team news with 75%, 50% or Out scenarios. These percentages multiply the existing player forecast; they are NOT verified injury updates. All edits stay in this browser.";
   }
   function renderPitch(view){
     if(!view.covered)return;
